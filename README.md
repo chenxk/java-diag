@@ -2,7 +2,7 @@
 
 [English](README_EN.md)
 
-**Java Diag** 是只读、可审计的 Java 线上服务监控和问题排查 MCP。
+**Java Diag** 是面向任意 Java 服务的只读诊断 MCP：帮你（或 AI Agent）查日志、线程、GC 等问题。
 
 - **探针** `java-diag-probe`：部署在业务机，HTTP MCP（也可 `--stdio`）
 - **网关** `java-diag-gateway`：集群入口 + 内置心跳注册；Agent 可只连 Gateway，也仍可直连探针
