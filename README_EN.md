@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-**Java Diag** is a read-only diagnostics MCP for any Java service: help you (or an AI Agent) inspect logs, threads, GC, and more.
+**Java Diag** is a read-only diagnostics MCP for any Java service—so AI Agents can inspect logs, threads, GC, and more. Plug it into any MCP-compatible Agent client such as Cursor, Claude Code, Workbuddy, Windsurf, or Cline, and turn local or production troubleshooting into conversational collaboration.
 
 - **Probe** `java-diag-probe`: runs on the app host; HTTP MCP (also `--stdio`)
 - **Gateway** `java-diag-gateway`: cluster entry + built-in heartbeat registry; Agents can talk only to the Gateway, or still connect to probes directly
