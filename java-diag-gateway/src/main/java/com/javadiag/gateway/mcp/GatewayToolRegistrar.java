@@ -31,6 +31,7 @@ public final class GatewayToolRegistrar {
             "diag.tail_log",
             "diag.grep_log",
             "diag.cluster_errors",
+            "diag.query_service_log",
             "diag.runtime_summary",
             "diag.jstat",
             "diag.thread_dump",
@@ -92,9 +93,13 @@ public final class GatewayToolRegistrar {
             Map<String, Object> props = new LinkedHashMap<>();
             props.put("target", targetProp);
             // permissive additional probe args
+            String description = "diag.query_service_log".equals(name)
+                    ? "Proxy diag.query_service_log (app, pid, or path; level; window/since; pattern; stack context). "
+                            + "Multi-match returns candidates."
+                    : "Proxy " + name + " to a selected probe. Multi-match returns candidates.";
             specs.add(tool(
                     name,
-                    "Proxy " + name + " to a selected probe. Multi-match returns candidates.",
+                    description,
                     objectSchema(props, List.of()),
                     (exchange, request) -> proxyTool(name, request.arguments())));
         }

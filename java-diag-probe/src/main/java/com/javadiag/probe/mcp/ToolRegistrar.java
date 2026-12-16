@@ -72,7 +72,7 @@ public final class ToolRegistrar {
         Map<String, Object> logPathsProps = new LinkedHashMap<>();
         logPathsProps.put("pid", SchemaUtil.integerProp("Optional pid context"));
         logPathsProps.put("app", SchemaUtil.stringProp("Optional app name filter"));
-        specs.add(tool(LogTools.LOG_PATHS, "Infer candidate log paths under allowed dirs",
+        specs.add(tool(LogTools.LOG_PATHS, "List newest candidate logs under allowed dirs (up to 3 directory levels)",
                 SchemaUtil.object(logPathsProps, List.of()), a -> logTools.logPaths(a)));
 
         Map<String, Object> tailProps = new LinkedHashMap<>();
@@ -87,15 +87,34 @@ public final class ToolRegistrar {
         grepProps.put("pattern", SchemaUtil.stringProp("Java regex pattern"));
         grepProps.put("since", SchemaUtil.stringProp("Optional since hint"));
         grepProps.put("maxMatches", SchemaUtil.integerProp("Max matches (1-200)"));
-        specs.add(tool(LogTools.GREP_LOG, "Grep a whitelisted log file with timeout/truncation",
+        grepProps.put("level", SchemaUtil.stringProp("Optional minimum level: ERROR, WARN, INFO, DEBUG, TRACE"));
+        grepProps.put("contextLines", SchemaUtil.integerProp("Lines after each match (0-20, default 0)"));
+        grepProps.put("fromTail", SchemaUtil.booleanProp("Scan the file tail instead of the head (default false)"));
+        specs.add(tool(LogTools.GREP_LOG, "Grep a whitelisted log; optional tail scan, level, and context lines",
                 SchemaUtil.object(grepProps, List.of("path", "pattern")), a -> logTools.grepLog(a)));
 
         Map<String, Object> clusterProps = new LinkedHashMap<>();
         clusterProps.put("path", SchemaUtil.stringProp("Absolute log path under whitelist"));
         clusterProps.put("window", SchemaUtil.stringProp("Time window e.g. 15m (ignored if since set)"));
         clusterProps.put("since", SchemaUtil.stringProp("Optional absolute cutoff time (overrides window)"));
-        specs.add(tool(LogTools.CLUSTER_ERRORS, "Cluster exception class names in a log window",
+        specs.add(tool(LogTools.CLUSTER_ERRORS, "Cluster exceptions in a log window; large files are scanned from the tail",
                 SchemaUtil.object(clusterProps, List.of("path")), a -> logTools.clusterErrors(a)));
+
+        Map<String, Object> queryProps = new LinkedHashMap<>();
+        queryProps.put("app", SchemaUtil.stringProp("Service or app name; matched against log paths"));
+        queryProps.put("pid", SchemaUtil.integerProp("JVM pid; cmdline log paths are included"));
+        queryProps.put("path", SchemaUtil.stringProp("Log file or directory under allowedLogDirs"));
+        queryProps.put("pattern", SchemaUtil.stringProp("Optional Java regex (max 200 chars)"));
+        queryProps.put("level", SchemaUtil.stringProp("Minimum level: FATAL, ERROR, WARN, INFO, DEBUG, TRACE"));
+        queryProps.put("since", SchemaUtil.stringProp("Optional absolute cutoff (overrides window)"));
+        queryProps.put("window", SchemaUtil.stringProp("Relative window such as 15m (default), or all"));
+        queryProps.put("maxMatches", SchemaUtil.integerProp("Max events to return (1-100, default 30)"));
+        queryProps.put("contextLines", SchemaUtil.integerProp("Stack or continuation lines after each event (0-40, default 12)"));
+        queryProps.put("maxFiles", SchemaUtil.integerProp("Max files to scan (1-8, default 3)"));
+        queryProps.put("includeRotated", SchemaUtil.booleanProp("Also search rotated siblings when path is a file (default true)"));
+        specs.add(tool(LogTools.QUERY_SERVICE_LOG,
+                "Query recent service logs by app, pid, or path (tail scan, level, time window, stack context)",
+                SchemaUtil.object(queryProps, List.of()), a -> logTools.queryServiceLog(a)));
 
         Map<String, Object> pidProps = new LinkedHashMap<>();
         pidProps.put("pid", SchemaUtil.integerProp("Target Java process id"));

@@ -199,7 +199,7 @@ java-diag/
 
 > 均只读（`heap_dump` 等危险能力默认关闭）；有超时 / 截断 / 审计。
 
-### 7.1 探针（`java-diag-probe`，15 个）
+### 7.1 探针（`java-diag-probe`，16 个）
 
 **Meta**
 
@@ -213,10 +213,11 @@ java-diag/
 
 | Tool | 要点 |
 |------|------|
-| `diag.log_paths` | app? / pid?；扫 `allowedLogDirs`（+ 一级 `logs/`），cmdline 推断 |
-| `diag.tail_log` | path，lines≤500，`follow` 不支持 |
-| `diag.grep_log` | path、pattern、since?、maxMatches≤200；约 10s 超时 |
-| `diag.cluster_errors` | path、window（默认 15m）或 since；异常类聚类 |
+| `diag.log_paths` | app? / pid?；`allowedLogDirs` 下最多 3 层，按修改时间取最新；cmdline 推断 |
+| `diag.tail_log` | path，lines≤500，`follow` 不支持；支持 `.gz` |
+| `diag.grep_log` | path、pattern、since?、level?、contextLines?、fromTail?、maxMatches≤200；约 10s 超时 |
+| `diag.cluster_errors` | path、window（默认 15m）或 since；异常类聚类。大文件从尾部扫描，样本带少量堆栈 |
+| `diag.query_service_log` | app / pid / path 查服务日志：尾部扫描、级别、时间窗、轮转文件、堆栈上下文 |
 
 **JVM**
 
@@ -442,7 +443,7 @@ Probe 启动 → RegistryHeartbeatClient
 **A. 接口超时（集群）**
 
 1. `diag.resolve_service` 或 `diag.list_instances`  
-2. 选定 `target` 后 `diag.grep_log` / `diag.cluster_errors`  
+2. 选定 `target` 后 `diag.query_service_log`（或 `diag.grep_log` / `diag.cluster_errors`）  
 3. 可疑则 `diag.thread_dump` / `diag.cpu_sample`  
 
 **B. 内存飙升**

@@ -293,7 +293,7 @@ java -jar java-diag-probe/target/java-diag-probe.jar \
 剧本（按 JVM / 业务名）：
 
 1. `diag.resolve_service` `{ "name": "order-service", "tags": { "env": "prod" } }` → 唯一命中得 `suggestedTarget`；多命中看 `candidates`
-2. 带 `target`（`instanceId` / `mcpBaseUrl`）+ `pid` 调用 `diag.thread_dump`、`diag.cpu_sample` 等
+2. 带 `target`（`instanceId` / `mcpBaseUrl`）+ `pid` 或 `app` 调用 `diag.query_service_log`、`diag.thread_dump`、`diag.cpu_sample` 等
 
 也可：`diag.list_instances`（支持 `app` / `serviceName` 过滤）→ 多命中时看 `candidates` → 再指定 `target`。  
 **多副本不会静默选机。**
@@ -314,7 +314,8 @@ java -jar java-diag-probe/target/java-diag-probe.jar \
 
 ## 工具（探针）
 
-Meta / Logs / JVM：`diag.ping`、`diag.list_processes`、`diag.resolve_java_pid`、`diag.log_paths`、`diag.tail_log`、`diag.grep_log`、`diag.cluster_errors`、`diag.runtime_summary`、`diag.jstat`、`diag.thread_dump`、`diag.vm_flags`、`diag.gc_histo`、`diag.vm_info`、`diag.heap_dump`、`diag.cpu_sample`。  
+Meta / Logs / JVM：`diag.ping`、`diag.list_processes`、`diag.resolve_java_pid`、`diag.log_paths`、`diag.tail_log`、`diag.grep_log`、`diag.cluster_errors`、`diag.query_service_log`、`diag.runtime_summary`、`diag.jstat`、`diag.thread_dump`、`diag.vm_flags`、`diag.gc_histo`、`diag.vm_info`、`diag.heap_dump`、`diag.cpu_sample`。  
+服务日志优先用 `diag.query_service_log`（`app` / `pid` / `path`，可选 `level`、`window`、`pattern`），不必先自己拼日志路径。  
 Gateway 另提供 `diag.list_instances`、`diag.resolve_service`，并代理上述探针工具。
 
 ## 测试

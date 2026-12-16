@@ -1,6 +1,6 @@
 # DEV_STATUS
 
-更新日期：2026-11-07
+更新日期：2026-12-16
 
 ## 仓库形态
 
@@ -9,7 +9,7 @@ Maven 父工程 + 两模块：
 - `java-diag-probe` — 探针（HTTP/stdio MCP + 可选心跳注册）
 - `java-diag-gateway` — 集群 Gateway（内置 Registry + 工具代理）
 
-## 探针 MCP 工具（15）
+## 探针 MCP 工具（16）
 
 P0（12）：`diag.ping` … `diag.gc_histo` — 只读、审计、白名单、超时截断  
 新增（Top5 #1）：`diag.heap_dump`、`diag.cpu_sample`（`diag.vm_info` 已存在）
@@ -46,6 +46,7 @@ P0（12）：`diag.ping` … `diag.gc_histo` — 只读、审计、白名单、�
 | `target` 代理；多命中返回 candidates | ✅ |
 | 代理新工具 `heap_dump` / `cpu_sample` / `vm_info` | ✅ Top5 |
 | grep/cluster `since` 时间过滤；log_paths cmdline 推断 | ✅ Top5 |
+| `diag.query_service_log`：按 app/pid/path 查尾部日志（级别、时间窗、轮转、堆栈上下文）；`log_paths` 下探 3 层；大文件 `cluster_errors` 从尾部扫 | ✅ |
 | 探针无独立 instance-id；身份 = advertise host:port | ✅ |
 | 允许 Agent 直连探针 | ✅（设计 + 行为） |
 | 注册发现 | ✅ 仅 Gateway 内嵌 Registry（不对接第三方注册中心） |

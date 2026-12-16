@@ -96,7 +96,7 @@ Typical diagnosis flow:
 
 1. `diag.list_instances` (filter by `app` / `serviceName`) or `diag.resolve_service`
 2. On multi-replica, inspect `candidates`, then pick one and pass `target`
-3. Call `diag.thread_dump`, `diag.grep_log`, `diag.cluster_errors`, etc. with `target` + `pid`
+3. Call `diag.query_service_log`, `diag.thread_dump`, `diag.grep_log`, `diag.cluster_errors`, etc. with `target` + `pid` (or `app`)
 
 **Multi-replica never silently picks a machine.**
 

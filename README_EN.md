@@ -293,7 +293,7 @@ java -jar java-diag-probe/target/java-diag-probe.jar \
 Playbook (by JVM / app name):
 
 1. `diag.resolve_service` `{ "name": "order-service", "tags": { "env": "prod" } }` → unique hit yields `suggestedTarget`; multiple hits → inspect `candidates`
-2. Call `diag.thread_dump`, `diag.cpu_sample`, etc. with `target` (`instanceId` / `mcpBaseUrl`) + `pid`
+2. Call `diag.query_service_log`, `diag.thread_dump`, `diag.cpu_sample`, etc. with `target` (`instanceId` / `mcpBaseUrl`) + `pid` or `app`
 
 Alternatively: `diag.list_instances` (supports `app` / `serviceName` filters) → review `candidates` on multi-hit → then set `target`.  
 **Replicas are never silently selected.**
@@ -314,7 +314,8 @@ Architecture: [docs/TECH_ARCHITECTURE.md](docs/TECH_ARCHITECTURE.md) · Full con
 
 ## Tools (probe)
 
-Meta / Logs / JVM: `diag.ping`, `diag.list_processes`, `diag.resolve_java_pid`, `diag.log_paths`, `diag.tail_log`, `diag.grep_log`, `diag.cluster_errors`, `diag.runtime_summary`, `diag.jstat`, `diag.thread_dump`, `diag.vm_flags`, `diag.gc_histo`, `diag.vm_info`, `diag.heap_dump`, `diag.cpu_sample`.  
+Meta / Logs / JVM: `diag.ping`, `diag.list_processes`, `diag.resolve_java_pid`, `diag.log_paths`, `diag.tail_log`, `diag.grep_log`, `diag.cluster_errors`, `diag.query_service_log`, `diag.runtime_summary`, `diag.jstat`, `diag.thread_dump`, `diag.vm_flags`, `diag.gc_histo`, `diag.vm_info`, `diag.heap_dump`, `diag.cpu_sample`.  
+Prefer `diag.query_service_log` for service logs (`app` / `pid` / `path`, optional `level`, `window`, `pattern`) instead of assembling a log path first.  
 Gateway additionally provides `diag.list_instances`, `diag.resolve_service`, and proxies the probe tools above.
 
 ## Tests

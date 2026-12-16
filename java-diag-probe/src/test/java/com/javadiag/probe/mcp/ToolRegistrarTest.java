@@ -27,7 +27,7 @@ class ToolRegistrarTest {
                 DiagConfig.ENV_AUDIT_PATH, tempDir.resolve("audit.log").toString()));
         ToolRegistrar registrar = new ToolRegistrar(ToolSupport.create(config, JsonCodec.createDefault()));
         List<String> names = registrar.toolNames();
-        assertEquals(15, names.size());
+        assertEquals(16, names.size());
         assertTrue(names.contains("diag.ping"));
         assertTrue(names.contains("diag.list_processes"));
         assertTrue(names.contains("diag.resolve_java_pid"));
@@ -35,6 +35,7 @@ class ToolRegistrarTest {
         assertTrue(names.contains("diag.tail_log"));
         assertTrue(names.contains("diag.grep_log"));
         assertTrue(names.contains("diag.cluster_errors"));
+        assertTrue(names.contains("diag.query_service_log"));
         assertTrue(names.contains("diag.runtime_summary"));
         assertTrue(names.contains("diag.jstat"));
         assertTrue(names.contains("diag.thread_dump"));

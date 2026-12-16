@@ -96,7 +96,7 @@ kubectl -n java-diag logs deploy/demo-order-service -c java-diag --tail=50
 
 1. `diag.list_instances`（可按 `app` / `serviceName` 过滤）或 `diag.resolve_service`
 2. 多副本时看 `candidates`，选定后再带 `target`
-3. 带 `target` + `pid` 调用 `diag.thread_dump`、`diag.grep_log`、`diag.cluster_errors` 等
+3. 带 `target` + `pid`（或 `app`）调用 `diag.query_service_log`、`diag.thread_dump`、`diag.grep_log`、`diag.cluster_errors` 等
 
 **多副本不会静默选机。**
 
